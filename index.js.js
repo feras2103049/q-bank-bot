@@ -5,6 +5,9 @@ const { aliQuestions, baderQuestions } = require('./questions');
 // ضع التوكن الخاص بك هنا (يُفضل استخدام process.env.BOT_TOKEN لحمايته)
 const bot = new Telegraf(process.env.BOT_TOKEN || '7788518462:AAGu0tiI7l9yVppxg_GMUWVepaO6ZIPURs8');
 
+// ضع التوكن الخاص بك هنا
+const bot = new Telegraf('7788518462:AAGu0tiI7l9yVppxg_GMUWVepaO6ZIPURs8');
+
 // رسالة البداية والأزرار الرئيسية
 bot.start((ctx) => {
   return ctx.reply(
