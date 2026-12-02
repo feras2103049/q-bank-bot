@@ -8,8 +8,8 @@ bot.start((ctx) => {
   return ctx.reply(
     'مرحباً بك في بوت بنك الأسئلة الأكاديمي. اختر التدريب المطلوب:',
     Markup.inlineKeyboard([
-      [Markup.button.callback('التدريب على العملي (علي الزهراني)', 'ali_practical')],
-      [Markup.button.callback('التدريب على النظري (بدر الأحمدي)', 'bader_theoretical')]
+      [Markup.button.callback('مدرب العملي (علي الزهراني)', 'ali_practical')],
+      [Markup.button.callback('مدرب النظري (بدر الأحمدي)', 'bader_theoretical')]
     ])
   );
 });
