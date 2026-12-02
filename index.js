@@ -20,7 +20,7 @@ async function sendLongText(ctx, text) {
 
 bot.start((ctx) => {
   return ctx.reply(
-    'مرحباً بك في بوت بنك الأسئلة الأكاديمي. اختر المدرب المطلوب:',
+    'مرحباً بك في بوت بنك الأسئلة لمادة ربط الشبكات. اختر المدرب المطلوب:',
     mainMenu
   );
 });
