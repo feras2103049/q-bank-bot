@@ -33,7 +33,7 @@ bot.action('ali_practical', async (ctx) => {
 
 bot.action('bader_theoretical', async (ctx) => {
   await ctx.answerCbQuery();
-  await sendLongText(ctx, badrQuestions);
+  await sendLongText(ctx, baderQuestions);
   return ctx.reply('اختر مدرب آخر أو عد للقائمة:', mainMenu);
 });
 
