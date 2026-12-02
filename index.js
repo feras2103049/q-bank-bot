@@ -4,24 +4,37 @@ const { aliQuestions, badrQuestions } = require('./questions');
 
 const bot = new Telegraf(process.env.BOT_TOKEN);
 
+const mainMenu = Markup.inlineKeyboard([
+  [Markup.button.callback('التدريب على العملي (علي الزهراني)', 'ali_practical')],
+  [Markup.button.callback('التدريب على النظري (بدر الأحمدي)', 'bader_theoretical')]
+]);
+
+async function sendLongText(ctx, text) {
+  const content = String(text || 'لا توجد أسئلة متاحة حالياً.');
+  const maxLen = 3800;
+
+  for (let i = 0; i < content.length; i += maxLen) {
+    await ctx.reply(content.slice(i, i + maxLen));
+  }
+}
+
 bot.start((ctx) => {
   return ctx.reply(
-    'مرحباً بك في بوت بنك الأسئلة الأكاديمي. اختر التدريب المطلوب:',
-    Markup.inlineKeyboard([
-      [Markup.button.callback('مدرب العملي (علي الزهراني)', 'ali_practical')],
-      [Markup.button.callback('مدرب النظري (بدر الأحمدي)', 'bader_theoretical')]
-    ])
+    'مرحباً بك في بوت بنك الأسئلة الأكاديمي. اختر المدرب المطلوب:',
+    mainMenu
   );
 });
 
 bot.action('ali_practical', async (ctx) => {
   await ctx.answerCbQuery();
-  return ctx.reply(aliQuestions);
+  await sendLongText(ctx, aliQuestions);
+  return ctx.reply('اختر مدرب آخر أو عد للقائمة:', mainMenu);
 });
 
 bot.action('bader_theoretical', async (ctx) => {
   await ctx.answerCbQuery();
-  return ctx.reply(badrQuestions);
+  await sendLongText(ctx, badrQuestions);
+  return ctx.reply('اختر مدرب آخر أو عد للقائمة:', mainMenu);
 });
 
 bot.launch();
