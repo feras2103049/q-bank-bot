@@ -5,8 +5,8 @@ const { aliQuestions, badrQuestions } = require('./questions');
 const bot = new Telegraf(process.env.BOT_TOKEN);
 
 const mainMenu = Markup.inlineKeyboard([
-  [Markup.button.callback('التدريب على العملي (علي الزهراني)', 'ali_practical')],
-  [Markup.button.callback('التدريب على النظري (بدر الأحمدي)', 'bader_theoretical')]
+  [Markup.button.callback('مدرب العملي (علي الزهراني)', 'ali_practical')],
+  [Markup.button.callback('مدرب النظري (بدر الأحمدي)', 'bader_theoretical')]
 ]);
 
 async function sendLongText(ctx, text) {
