@@ -1,6 +1,6 @@
 const { Telegraf, Markup } = require('telegraf');
 const http = require('http');
-const { aliQuestions, badrQuestions } = require('./questions');
+const { aliQuestions, baderQuestions } = require('./questions');
 
 const bot = new Telegraf(process.env.BOT_TOKEN);
 
