@@ -1,52 +1,44 @@
-const { Telegraf, Markup } = require('telegraf');
 const http = require('http');
+const { Telegraf, Markup } = require('telegraf');
 const { aliQuestions, baderQuestions } = require('./questions');
 
-const bot = new Telegraf(process.env.BOT_TOKEN);
+// إنشاء خادم HTTP بسيط لإبقاء Render و UptimeRobot متصلين بنجاح
+const server = http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+  res.end('البوت يعمل بنجاح ومستيقظ 24/7!');
+});
 
-const mainMenu = Markup.inlineKeyboard([
-  [Markup.button.callback('مدرب العملي (علي الزهراني)', 'ali_practical')],
-  [Markup.button.callback('مدرب النظري (بدر الأحمدي)', 'bader_theoretical')]
-]);
+const PORT = process.env.PORT || 10000;
+server.listen(PORT, () => {
+  console.log(`Server listening on port ${PORT}`);
+});
 
-async function sendLongText(ctx, text) {
-  const content = String(text || 'لا توجد أسئلة متاحة حالياً.');
-  const maxLen = 3800;
-
-  for (let i = 0; i < content.length; i += maxLen) {
-    await ctx.reply(content.slice(i, i + maxLen));
-  }
-}
+// إعداد البوت
+const bot = new Telegraf(process.env.BOT_TOKEN || '7788518462:AAGu0tiI7l9yVppxg_GMUWVepaO6ZIPURs8');
 
 bot.start((ctx) => {
   return ctx.reply(
-    'مرحباً بك في بوت بنك الأسئلة لمادة ربط الشبكات. اختر المدرب المطلوب:',
-    mainMenu
+    'مرحباً بك في بوت بنك الأسئلة الأكاديمي. اختر المدرب المطلوب:',
+    Markup.inlineKeyboard([
+      [Markup.button.callback('المدرب علي الزهراني (العملي)', 'ali_practical')],
+      [Markup.button.callback('المدرب بدر الأحمدي (النظري)', 'bader_theoretical')]
+    ])
   );
 });
 
 bot.action('ali_practical', async (ctx) => {
   await ctx.answerCbQuery();
-  await sendLongText(ctx, aliQuestions);
-  return ctx.reply('اختر مدرب آخر أو عد للقائمة:', mainMenu);
+  return ctx.reply(aliQuestions);
 });
 
 bot.action('bader_theoretical', async (ctx) => {
   await ctx.answerCbQuery();
-  await sendLongText(ctx, baderQuestions);
-  return ctx.reply('اختر مدرب آخر أو عد للقائمة:', mainMenu);
+  return ctx.reply(baderQuestions);
 });
 
 bot.launch();
-console.log('البوت يعمل الآن...');
+console.log('...البوت يعمل الآن');
 
-const PORT = process.env.PORT || 3000;
-http.createServer((req, res) => {
-  res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-  res.end('Bot is running');
-}).listen(PORT, () => {
-  console.log(`Server listening on port ${PORT}`);
-});
-
+// إغلاق نظيف يمنع تضارب الجلسات عند إعادة التشغيل
 process.once('SIGINT', () => bot.stop('SIGINT'));
 process.once('SIGTERM', () => bot.stop('SIGTERM'));
